@@ -46,7 +46,8 @@ constexpr ControlAction kStartActions[] = {
 constexpr ControlAction kDriveActions[] = {
     {{ "Q", "W", "E", "R" }, 4, "ADJUST THROTTLE", "OR DRAG THROTTLE"},
     {{ "UP", "DOWN", nullptr, nullptr }, 2, "CHANGE GEAR", "OR TAP ARROWS"},
-    {{ "SPACE", nullptr, nullptr, nullptr }, 1, "HOLD CLUTCH", ""},
+    {{ "SPACE", nullptr, nullptr, nullptr }, 1, "HOLD CLUTCH", "OR LEFT / U TO ADJUST"},
+    {{ "T", nullptr, nullptr, nullptr }, 1, "BRAKE", "HOLD TO BRAKE"},
 };
 
 Bounds controlsContent(const Bounds &panel) { return panel.inset(kControlsLayout.panelInset); }
@@ -381,7 +382,7 @@ void OverlayHost::render() {
             { leftColumn.left(), controls.top() }, Bounds::tl), kControlsLayout.titleHeight, Bounds::lm, Bounds::lm);
         VerticalLayoutCursor left(leftColumn, controls.top() - kControlsLayout.titleHeight - kControlsLayout.titleGap);
         drawSection(left, "START", kStartActions, 2);
-        drawSection(left, "DRIVE", kDriveActions, 3);
+        drawSection(left, "DRIVE", kDriveActions, 4);
 
         const ControlAction extras[] = {
             {{ "D", nullptr, nullptr, nullptr }, 1, "DYNO", ""},
